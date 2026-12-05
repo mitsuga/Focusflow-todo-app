@@ -1,0 +1,375 @@
+/* =====================================
+   FOCUSFLOW - TASK MANAGER
+   Dark Editorial Crimson Theme
+===================================== */
+
+/* 1. Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #090909;
+    --surface: #121212;
+    --surface-light: #1b1b1b;
+    --primary: #e63946;
+    --primary-dark: #a41624;
+    --text: #f5f5f5;
+    --muted: #929292;
+    --border: #292929;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 50px 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    top: -180px;
+    right: -150px;
+    background: rgba(230, 57, 70, 0.12);
+    filter: blur(120px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 2. Main Container */
+
+.app-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease;
+}
+
+/* 3. Header */
+
+.header {
+    margin-bottom: 45px;
+}
+
+.header h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.header h1 span {
+    color: var(--primary);
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* 4. Task Section */
+
+.todo-section {
+    background: rgba(18, 18, 18, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* 5. Input Form */
+
+.task-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.task-form input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    outline: none;
+    padding: 15px 17px;
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.task-form input::placeholder {
+    color: #777;
+}
+
+.task-form input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.12);
+}
+
+.task-form button {
+    background: var(--primary);
+    border: none;
+    color: white;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.task-form button:hover {
+    background: #ff4b59;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(230, 57, 70, 0.25);
+}
+
+/* 6. Filters */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    color: white;
+    background: var(--surface-light);
+}
+
+.filter-btn.active {
+    background: rgba(230, 57, 70, 0.12);
+    color: var(--primary);
+    border-color: rgba(230, 57, 70, 0.25);
+}
+
+/* 7. Task List */
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 50px;
+}
+
+.task-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    animation: slideIn 0.3s ease;
+    transition: 0.3s;
+}
+
+.task-list li:hover {
+    border-color: rgba(230, 57, 70, 0.4);
+    transform: translateX(3px);
+}
+
+.task-list li span {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.task-list li button {
+    border: none;
+    padding: 8px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.task-list li button[data-action="toggle"] {
+    background: rgba(230, 57, 70, 0.13);
+    color: #ff6672;
+}
+
+.task-list li button[data-action="toggle"]:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.task-list li button[data-action="delete"] {
+    background: #292929;
+    color: #aaa;
+}
+
+.task-list li button[data-action="delete"]:hover {
+    background: #8b1724;
+    color: white;
+}
+
+/* Completed Tasks */
+
+.task-list li.done span {
+    text-decoration: line-through;
+    color: #777;
+}
+
+.task-list li.done {
+    opacity: 0.7;
+}
+
+/* 8. Task Footer */
+
+.task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.task-footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.task-footer button {
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.task-footer button:hover {
+    color: #ff7b85;
+}
+
+/* 9. Bottom Footer */
+
+.app-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* 10. Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 11. Responsive Design */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 30px 15px;
+    }
+
+    .header h1 {
+        font-size: 34px;
+    }
+
+    .todo-section {
+        padding: 20px;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .task-form button {
+        padding: 14px;
+    }
+
+    .task-list li {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .task-list li {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .task-list li span {
+        flex-basis: 100%;
+    }
+
+}
