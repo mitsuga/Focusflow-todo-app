@@ -8,7 +8,7 @@
 
 const form = document.getElementById("form");
 const input = document.getElementById("text");
-const list = document.getElementById("list");
+const list = document.getElementById("list"); 
 const count = document.getElementById("count");
 const clearButton = document.getElementById("clear-completed");
 const filterButtons = document.querySelectorAll(".filter-btn");
