@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusFlow | Task Manager</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript file -->
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>Focus<span>Flow.</span></h1>
+            <p>Your space. Your tasks. Your progress.</p>
+        </header>
+
+        <!-- Main Task Section -->
+        <section class="todo-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Make today count.</p>
+                </div>
+            </div>
+
+            <!-- Task Input Form -->
+            <form id="form" class="task-form">
+
+                <input
+                    type="text"
+                    id="text"
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                >
+
+                <button type="submit" id="add-btn">
+                    + Add Task
+                </button>
+
+            </form>
+
+            <!-- Task Filters -->
+            <nav class="filters">
+
+                <button type="button" class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="active">
+                    Active
+                </button>
+
+                <button type="button" class="filter-btn" data-filter="done">
+                    Done
+                </button>
+
+            </nav>
+
+            <!-- Task List -->
+            <ul id="list" class="task-list">
+            </ul>
+
+            <!-- Task Counter and Clear Button -->
+            <footer class="task-footer">
+
+                <p id="count">0 left</p>
+
+                <button type="button" id="clear-completed">
+                    Clear completed
+                </button>
+
+            </footer>
+
+        </section>
+
+        <!-- Bottom Footer -->
+        <footer class="app-footer">
+            <p>Stay focused. Keep moving forward.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
